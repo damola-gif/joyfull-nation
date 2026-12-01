@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Area — Joyful Nation International</title>
+<meta name="description" content="Your JNI member area — today's material, today's devotional, today's prayer, and your progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" href="assets/images/khah-rah-original.png">
+<link rel="apple-touch-icon" href="assets/images/khah-rah-original.png">
+<meta name="theme-color" content="#3E0F6B">
+</head>
+<body data-page="member">
+<header data-header></header>
+
+<section class="page-header-light">
+  <div class="container">
+    <span class="kicker">Your JNI Journey</span>
+    <h1>Member Area</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="welcome-band">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+        <div>
+          <h2>Grace to you, <span id="member-name">Beloved</span></h2>
+          <p class="lead" style="font-size:15px">Here is everything prepared for you today in the Joyful Nation.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="role-tag" id="member-role"></span>
+          <a href="admin.html" id="staff-link" class="btn btn-gold btn-sm hidden">Staff dashboard</a>
+          <a href="#" id="logout" class="btn btn-outline btn-sm">Sign out</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="today-grid">
+      <div class="today-card" id="m-material"></div>
+      <div class="today-card" id="m-devo"></div>
+      <div class="today-card" id="m-prayer"></div>
+    </div>
+
+    <div id="verification-banner" class="status-note hidden" role="status"><p id="verification-text"></p><button type="button" class="btn btn-outline btn-sm mt-20" id="resend-verification">Resend verification email</button></div>
+    <div id="account-message" class="status-note hidden" role="alert"></div>
+
+    <div class="mandate mt-40">
+      <span class="kicker">Your Progress</span>
+      <div id="m-progress"></div>
+      <p class="progress-note mt-20"><strong id="m-completed">0</strong> lessons completed · <a href="school.html" style="color:var(--gold-bright);text-decoration:underline">Continue learning</a></p>
+    </div>
+
+    <div class="grid grid-2 grid-start mt-40">
+      <div class="card">
+        <span class="kicker">Your account</span>
+        <h3>Personal details</h3>
+        <p class="form-note" style="text-align:left" id="profile-email"></p>
+        <form id="profile-form" class="mt-20 card-stretch-form">
+          <div class="field"><label>Full name</label><input name="name" maxlength="120" autocomplete="name" required></div>
+          <div class="field"><label>Phone / WhatsApp</label><input name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+          <p class="status-note hidden" id="profile-message" role="status"></p>
+          <button class="btn btn-purple btn-sm" type="submit">Save profile</button>
+        </form>
+      </div>
+      <div class="card">
+        <span class="kicker">Security</span>
+        <h3>Change password</h3>
+        <form id="password-form" class="mt-20 card-stretch-form">
+          <div class="field"><label>Current password</label><input name="currentPassword" type="password" maxlength="128" autocomplete="current-password" required></div>
+          <div class="field"><label>New password</label><input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div>
+          <div class="field"><label>Confirm new password</label><input name="confirmPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div>
+          <p class="status-note hidden" id="password-message" role="status"></p>
+          <button class="btn btn-purple btn-sm" type="submit">Update password</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="grid grid-2 mt-30">
+      <div class="card"><span class="kicker">Enrollment</span><h3>Payment history</h3><div id="my-payments" class="mt-20"></div></div>
+      <div class="card"><span class="kicker">Your impact</span><h3>Soul-winning reports</h3><div id="my-reports" class="mt-20"></div></div>
+    </div>
+  </div>
+</section>
+
+<footer data-footer></footer>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

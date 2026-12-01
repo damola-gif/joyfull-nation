@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soul Winning — Join the Joyful Nation</title>
+<meta name="description" content="Join JNI's soul-winning movement — one million people with the Gospel of joy before 2030. Register, report and testify.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" href="assets/images/khah-rah-original.png">
+<link rel="apple-touch-icon" href="assets/images/khah-rah-original.png">
+<meta name="theme-color" content="#3E0F6B">
+</head>
+<body data-page="soulwinning">
+<header data-header></header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="kicker">Soul Winning</span>
+    <h1>Join the Joyful Nation</h1>
+    <p>“We go therefore and make disciples of all nations.” (Matthew 28:19) Register to participate, and report what the Lord does through you.</p>
+  </div>
+</section>
+
+<section class="section-cream">
+  <div class="container">
+    <div class="mandate mb-30">
+      <span class="kicker">The Mandate Tracker</span>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="sw-count">0</div><div class="lbl">People reached so far</div></div>
+        <div class="stat"><div class="num">1,000,000</div><div class="lbl">Before 2030</div></div>
+      </div>
+      <div class="progress"><div id="sw-bar" style="width:.4%"></div></div>
+    </div>
+
+    <div class="form-card wide">
+      <div class="center mb-30">
+        <span class="kicker">Outreach Report</span>
+        <h2 style="font-size:30px">Register &amp; Report</h2>
+        <p class="form-note" style="margin-top:8px">Fill this once to register as a soul winner, and return anytime to report people reached, salvation decisions, follow-ups, and testimonies.</p>
+      </div>
+      <div class="form-success" id="sw-success">Received with joy. Your report has been recorded and added to the mandate count.</div>
+      <form id="sw-form">
+        <div class="grid grid-2" style="gap:16px">
+          <div class="field"><label>Full name *</label><input name="name" required></div>
+          <div class="field"><label>Email *</label><input name="email" type="email" required></div>
+          <div class="field"><label>Phone / WhatsApp</label><input name="phone"></div>
+          <div class="field"><label>City / Location</label><input name="city"></div>
+        </div>
+        <div class="field">
+          <label>How do you want to be involved? *</label>
+          <select name="involvement" required>
+            <option value="">— Select —</option>
+            <option>Personal evangelism (one-on-one)</option>
+            <option>Street / community outreach</option>
+            <option>Online evangelism</option>
+            <option>Follow-up &amp; discipleship</option>
+            <option>Prayer support for soul winning</option>
+          </select>
+        </div>
+        <div class="grid grid-3" style="gap:16px">
+          <div class="field"><label>People reached</label><input name="peopleReached" type="number" min="0" value="0"></div>
+          <div class="field"><label>Salvation decisions</label><input name="salvations" type="number" min="0" value="0"></div>
+          <div class="field"><label>Follow-ups done</label><input name="followUps" type="number" min="0" value="0"></div>
+        </div>
+        <div class="field"><label>Testimony (optional)</label><textarea name="testimony" placeholder="Share what the Lord did…"></textarea></div>
+        <button class="btn btn-purple btn-block" type="submit" id="sw-submit">Submit to the Joyful Nation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer data-footer></footer>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

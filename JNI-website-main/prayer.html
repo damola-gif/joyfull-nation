@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prayer Altar — Joyful Nation International</title>
+<meta name="description" content="Daily prayer points, instructions, sessions and links — build a consistent, precise prayer life at the JNI Prayer Altar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" href="assets/images/khah-rah-original.png">
+<link rel="apple-touch-icon" href="assets/images/khah-rah-original.png">
+<meta name="theme-color" content="#3E0F6B">
+</head>
+<body data-page="prayer">
+<header data-header></header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="kicker">The Prayer Altar</span>
+    <h1>Pray with Precision</h1>
+    <p>Not just “go and pray”: daily prayer points, instructions, sessions, and links so you know exactly what to pray and how to approach it.</p>
+  </div>
+</section>
+
+<section class="section-cream">
+  <div class="container-narrow">
+    <div class="devo" id="prayer-today"></div>
+  </div>
+</section>
+
+<section class="section-beige">
+  <div class="container-narrow" style="max-width:720px">
+    <div class="center mb-30">
+      <span class="kicker">Your Time at the Altar</span>
+      <h2 class="section-title">Prayer Timer &amp; Progress</h2>
+      <p class="section-sub">Start the timer when you begin to pray, and stop when you finish to log your duration to your progress.</p>
+    </div>
+    <div class="timer-box">
+      <div class="timer-display" id="timer-display">00:00:00</div>
+      <div class="timer-lbl">Time in prayer</div>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-gold" id="timer-start">Begin Prayer</button>
+        <button class="btn btn-outline hidden" id="timer-stop">Finish &amp; Log</button>
+      </div>
+    </div>
+    <div class="mt-30" id="prayer-progress"></div>
+  </div>
+</section>
+
+<footer data-footer></footer>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

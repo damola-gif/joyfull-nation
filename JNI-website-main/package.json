@@ -1,0 +1,19 @@
+{
+  "name": "jni-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Joyful Nation International ministry and mentorship platform",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.e2e.js",
+    "check": "node --check server.js && node --check assets/js/api.js && node --check assets/js/main.js && node --check assets/js/admin.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}

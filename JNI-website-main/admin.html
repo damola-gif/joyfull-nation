@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Joyful Nation International</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" href="assets/images/khah-rah-original.png">
+<link rel="apple-touch-icon" href="assets/images/khah-rah-original.png">
+<meta name="theme-color" content="#3E0F6B">
+</head>
+<body data-page="admin">
+<header data-header></header>
+
+<section class="page-hero page-hero--compact">
+  <div class="container">
+    <span class="kicker">JNI Admin</span>
+    <h1>Admin Dashboard</h1>
+    <p>Upload and manage devotionals, prayer points, school materials, announcements, members, and soul-winning reports.</p>
+  </div>
+</section>
+
+<section class="section-cream">
+  <div class="container">
+
+    <!-- Gate -->
+    <div id="admin-gate" class="form-card">
+      <div class="form-error" id="gate-error"></div>
+      <span class="kicker">Staff access</span>
+      <h2>Your ministry workspace</h2>
+      <p class="form-note" style="text-align:left">Sign in with your individual staff account. Members cannot access the administration tools. Ask the platform owner to assign your role.</p>
+      <a class="btn btn-purple btn-block mt-20" href="login.html">Sign in to continue</a>
+      <a class="btn btn-outline btn-block mt-20" href="member.html">Back to member area</a>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="admin-app" class="admin-wrap hidden">
+      <aside class="admin-side">
+        <button data-panel="overview" class="active">Overview</button>
+        <button data-panel="announcements">Announcements</button>
+        <button data-panel="devotionals">Devotionals</button>
+        <button data-panel="prayers">Prayer Altar</button>
+        <button data-panel="lessons">School Materials</button>
+        <button data-panel="members" data-access="admin">Members</button>
+        <button data-panel="payments" data-access="admin">Payments</button>
+        <button data-panel="souls" data-access="admin">Soul Winning</button>
+        <button data-panel="audit" data-access="owner">Access &amp; Activity</button>
+        <button data-panel="settings">Settings &amp; Data</button>
+      </aside>
+
+      <div>
+        <div class="panel active" id="panel-overview">
+          <div class="workspace-heading"><div><span class="kicker">Ministry workspace</span><h2 style="font-size:28px">Overview</h2></div><span id="staff-identity" class="badge badge-on"></span></div>
+          <div class="stat-row mt-30" id="ov-stats" style="justify-content:flex-start"></div>
+          <div class="card mt-30"><span class="kicker">Quick guide</span><h3>How to use</h3><p>Use the menu to publish content. Devotionals and prayer guides show the entry for today (or the most recent past date). School materials are attached to a day number (1–120) and unlock for enrolled members as their journey progresses. Everything you publish appears on the website automatically.</p></div>
+        </div>
+
+        <div class="panel" id="panel-announcements">
+          <h2 style="font-size:28px">Announcements</h2>
+          <form class="card mt-20" id="f-ann"><input type="hidden" name="id">
+            <div class="field"><label>Date</label><input name="date" type="date"></div>
+            <div class="field"><label>Announcement text</label><textarea name="text" required></textarea></div>
+            <button class="btn btn-purple btn-sm" type="submit">Publish announcement</button>
+          </form>
+          <div class="mt-20" id="list-ann"></div>
+        </div>
+
+        <div class="panel" id="panel-devotionals">
+          <h2 style="font-size:28px">GOD-LIFE Devotional</h2>
+          <form class="card mt-20" id="f-devo">
+            <div class="grid grid-2" style="gap:16px">
+              <div class="field"><label>Date</label><input name="date" type="date" required></div>
+              <div class="field"><label>Today's topic</label><input name="topic" required></div>
+            </div>
+            <div class="field"><label>Scripture</label><textarea name="scripture" required></textarea></div>
+            <div class="field"><label>Teaching</label><textarea name="teaching" required></textarea></div>
+            <div class="field"><label>Today's affirmation</label><textarea name="affirmation" required></textarea></div>
+            <div class="field"><label>Understanding the affirmation</label><textarea name="understanding" required></textarea></div>
+            <div class="field"><label>Prayer / declaration</label><textarea name="prayer" required></textarea></div>
+            <button class="btn btn-purple btn-sm" type="submit">Publish devotional</button>
+          </form>
+          <div class="mt-20" id="list-devo"></div>
+        </div>
+
+        <div class="panel" id="panel-prayers">
+          <h2 style="font-size:28px">Prayer Altar</h2>
+          <form class="card mt-20" id="f-prayer">
+            <div class="grid grid-2" style="gap:16px">
+              <div class="field"><label>Date</label><input name="date" type="date" required></div>
+              <div class="field"><label>Title</label><input name="title" required></div>
+            </div>
+            <div class="field"><label>Prayer instructions</label><textarea name="instructions"></textarea></div>
+            <div class="field"><label>Prayer points (one per line)</label><textarea name="points" required></textarea></div>
+            <div class="field"><label>Recommended sessions (comma separated, e.g. 6:00 AM — Morning Altar, 9:00 PM — Night Altar)</label><input name="sessions"></div>
+            <div class="field"><label>Prayer links (one per line: Label | https://…)</label><textarea name="links"></textarea></div>
+            <button class="btn btn-purple btn-sm" type="submit">Publish prayer guide</button>
+          </form>
+          <div class="mt-20" id="list-prayer"></div>
+        </div>
+
+        <div class="panel" id="panel-lessons">
+          <h2 style="font-size:28px">School Materials (Days 1–120)</h2>
+          <form class="card mt-20" id="f-lesson">
+            <div class="grid grid-2" style="gap:16px">
+              <div class="field"><label>Day number</label><select name="day" id="lesson-day"></select></div>
+              <div class="field"><label>Title</label><input name="title" required placeholder="e.g. The Mystery of Joy"></div>
+            </div>
+            <div class="field"><label>Description / teaching notes</label><textarea name="desc"></textarea></div>
+            <div class="field"><label>Attach PDF / PowerPoint / document (optional, maximum 5 MB)</label><input name="file" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.txt"></div>
+            <button class="btn btn-purple btn-sm" type="submit">Save material</button>
+          </form>
+          <div class="mt-20" id="list-lesson"></div>
+        </div>
+
+        <div class="panel" id="panel-members">
+          <h2 style="font-size:28px">Registered Members</h2>
+          <p class="form-note" style="text-align:left;margin-top:8px">Toggle “Enrolled” after confirming a member's ₦8,000 payment. Enrollment day counts from the day you activate it.</p>
+          <div class="field mt-20"><label for="member-search">Find a member</label><input type="search" id="member-search" placeholder="Search by name, email or role"></div>
+          <p id="member-count" class="form-note" style="text-align:left"></p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Name / Role</th><th>Email</th><th>Phone</th><th>Joined</th><th>School</th><th>Actions</th></tr></thead>
+            <tbody id="list-members"></tbody>
+          </table></div>
+          <div class="pagination"><button class="btn btn-outline btn-sm" id="members-prev">Previous</button><span id="members-page"></span><button class="btn btn-outline btn-sm" id="members-next">Next</button></div>
+        </div>
+
+        <div class="panel" id="panel-payments">
+          <h2 style="font-size:28px">Payments</h2>
+          <div class="stat-row mt-20" id="pay-stats" style="justify-content:flex-start"></div>
+          <p class="form-note" style="text-align:left;margin-top:8px">Every ₦8,000 school payment through Paystack appears here. Successful payments activate enrollment automatically.</p>
+          <div class="table-wrap mt-20"><table>
+            <thead><tr><th>Date</th><th>Member</th><th>Amount</th><th>Channel</th><th>Reference</th><th>Status</th></tr></thead>
+            <tbody id="list-payments"></tbody>
+          </table></div>
+        </div>
+
+        <div class="panel" id="panel-souls">
+          <h2 style="font-size:28px">Soul-Winning Reports</h2>
+          <div class="stat-row mt-20" id="souls-stats" style="justify-content:flex-start"></div>
+          <div class="table-wrap mt-20"><table>
+            <thead><tr><th>Date</th><th>Name</th><th>Involvement</th><th>Reached</th><th>Saved</th><th>Follow-ups</th><th></th></tr></thead>
+            <tbody id="list-souls"></tbody>
+          </table></div>
+        </div>
+
+        <div class="panel" id="panel-audit">
+          <span class="kicker">Owner controls</span><h2>Access &amp; Activity</h2>
+          <div class="card mt-20"><h3>Roles and responsibilities</h3><p><strong>Member:</strong> personal account, enrollment and progress.<br><strong>Editor:</strong> announcements, devotionals, prayer guides and lessons.<br><strong>Administrator:</strong> editor tools plus members, enrollment, payments and reports.<br><strong>Owner:</strong> all tools, role assignment, suspension, backups and audit history.</p><p class="form-note" style="text-align:left">Assign roles from Members. Role changes require your password and revoke the affected account’s active sessions. The owner cannot be removed or demoted from the website.</p></div>
+          <h3 class="mt-30">Recent staff activity</h3><div class="table-wrap mt-20"><table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Details</th></tr></thead><tbody id="audit-list"></tbody></table></div>
+          <h3 class="mt-30">Ministry notifications</h3><div id="notification-list" class="mt-20"></div>
+        </div>
+
+        <div class="panel" id="panel-settings">
+          <h2 style="font-size:28px">Settings &amp; Data</h2>
+          <div class="card mt-20"><h3>Your account</h3><p>Staff sign in with individual accounts, not shared passcodes. Update your personal details and password in your member area.</p><a href="member.html" class="btn btn-outline btn-sm mt-20">Manage my account</a></div>
+          <div class="card mt-20" data-access="owner">
+            <h3>Backup &amp; recovery</h3>
+            <p>Download a consistent database snapshot and all referenced lesson files. This archive contains private member information and password hashes: store it securely. Restore is an offline server operation, never a public upload.</p>
+            <button class="btn btn-purple btn-sm mt-20" id="btn-export">Download full backup</button>
+          </div>
+          <div class="card mt-20" data-access="owner"><h3>Launch readiness</h3><p>Service configuration checks, not a substitute for a production deployment review.</p><div id="readiness-list" class="mt-20"></div></div>
+          <div class="card mt-20">
+            <h3>Sign out of admin</h3>
+            <div class="mt-20"><button class="btn btn-outline btn-sm" id="btn-admin-logout">Sign out</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="role-dialog" class="form-card">
+  <form id="role-form">
+    <span class="kicker">Owner confirmation</span><h2>Change account access</h2>
+    <p id="role-target" class="form-note" style="text-align:left"></p>
+    <div class="field mt-20"><label for="role-choice">New role</label><select id="role-choice" name="role"><option value="member">Member</option><option value="editor">Editor</option><option value="admin">Administrator</option></select></div>
+    <div class="field"><label for="role-password">Your owner password</label><input id="role-password" name="currentPassword" type="password" autocomplete="current-password" required maxlength="128"></div>
+    <p id="role-error" class="status-note hidden" role="alert"></p>
+    <div class="dialog-actions"><button type="button" class="btn btn-outline btn-sm" id="role-cancel">Cancel</button><button type="submit" class="btn btn-purple btn-sm">Save role</button></div>
+  </form>
+</dialog>
+<footer data-footer></footer>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

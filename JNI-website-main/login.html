@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In / Register — Joyful Nation International</title>
+<meta name="description" content="Create your JNI member account or sign in to access the Online School, devotionals and prayer resources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/png" href="assets/images/khah-rah-original.png">
+<link rel="apple-touch-icon" href="assets/images/khah-rah-original.png">
+<meta name="theme-color" content="#3E0F6B">
+</head>
+<body data-page="login">
+<header data-header></header>
+
+<section class="page-hero page-hero--compact">
+  <div class="container">
+    <span class="kicker">Member Access</span>
+    <h1>Welcome to the Nation</h1>
+    <p>Register once, then sign in anytime to access your school materials, devotionals, and prayer progress.</p>
+  </div>
+</section>
+
+<section class="section-cream">
+  <div class="container">
+    <div class="form-card">
+      <p class="form-note" id="signed-in-note"></p>
+      <div class="form-tabs">
+        <button id="tab-login" type="button" class="active">Sign In</button>
+        <button id="tab-register" type="button">Register</button>
+      </div>
+
+      <form id="form-login">
+        <div class="form-error" id="login-error"></div>
+        <div class="field"><label>Email</label><input name="email" type="email" maxlength="254" autocomplete="email" required></div>
+        <div class="field"><label>Password</label><input name="password" type="password" maxlength="128" autocomplete="current-password" required></div>
+        <button class="btn btn-purple btn-block" type="submit">Sign In</button>
+        <button type="button" class="text-button" id="forgot-link">Forgot your password?</button>
+        <p class="form-note">New here? Switch to <strong>Register</strong> above.</p>
+      </form>
+
+      <form id="form-register" class="hidden">
+        <div class="form-error" id="reg-error"></div>
+        <div class="field"><label>Full name</label><input name="name" maxlength="120" autocomplete="name" required></div>
+        <div class="field"><label>Email</label><input name="email" type="email" maxlength="254" autocomplete="email" required></div>
+        <div class="field"><label>Phone / WhatsApp</label><input name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+        <div class="field"><label>Password</label><input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required><small>At least 12 characters. A memorable passphrase works well.</small></div>
+        <div class="field"><label>Confirm password</label><input name="confirmPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div>
+        <button class="btn btn-purple btn-block" type="submit">Create my account</button>
+        <p class="form-note">After registering you can enroll in the Online School of Mentorship (₦8,000 · 120 days).</p>
+      </form>
+
+      <form id="form-forgot" class="hidden">
+        <h2>Recover your account</h2>
+        <p class="form-note">Enter your account email. If email recovery is configured, we will send a single-use reset link.</p>
+        <div class="form-error" id="forgot-message" role="status"></div>
+        <div class="field"><label>Email address</label><input name="email" type="email" maxlength="254" autocomplete="email" required></div>
+        <button class="btn btn-purple btn-block" type="submit">Send reset link</button>
+      </form>
+
+      <form id="form-reset" class="hidden">
+        <h2>Choose a new password</h2>
+        <div class="form-error" id="reset-error" role="alert"></div>
+        <div class="field"><label>New password</label><input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div>
+        <div class="field"><label>Confirm new password</label><input name="confirmPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div>
+        <button class="btn btn-purple btn-block" type="submit">Reset password</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer data-footer></footer>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
